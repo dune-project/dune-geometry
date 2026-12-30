@@ -17,6 +17,7 @@ dune_add_test(SOURCES test-fromvertexcount.cc)
 dune_add_test(SOURCES test-referenceelements.cc)
 
 dune_add_test(SOURCES test-quadrature.cc)
+add_dune_quadmath_flags(test-quadrature)
 
 dune_add_test(SOURCES test-mappedgeometry.cc)
 

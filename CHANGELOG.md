@@ -8,6 +8,8 @@ SPDX-License-Identifier: LicenseRef-GPL-2.0-only-with-DUNE-exception
 - Fix premature convergence in `MappedGeometry::volume()` and
   `LocalFiniteElementGeometry::volume()` by skipping quadrature rules with the
   same number of points as the previous rule.
+- Quadrature rules stored in `DUNE_NUMBER_FROM_STRING` are initialized with
+  `long double` precision for `long double`, instead of `double` precision.
 
 ## Deprecations and removals
 

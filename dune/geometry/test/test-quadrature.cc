@@ -275,6 +275,16 @@ int main (int argc, char** argv)
 
     checkCompositeRule<double,2>(Dune::GeometryTypes::triangle, maxOrder, maxRefinement);
 
+    // long double is not constructible from a string, check that it does not
+    // get the rules in double precision only
+    check<long double,1>(Dune::GeometryTypes::line, maxOrder);
+    check<long double,1>(Dune::GeometryTypes::line, std::min(maxOrder, 31u),
+                         Dune::QuadratureType::GaussLobatto);
+    check<long double,1>(Dune::GeometryTypes::line, std::min(maxOrder, 30u),
+                         Dune::QuadratureType::GaussRadauLeft);
+    check<long double,1>(Dune::GeometryTypes::line, std::min(maxOrder, 30u),
+                         Dune::QuadratureType::GaussRadauRight);
+
 #if HAVE_QUADMATH
     check<Dune::Float128,4>(Dune::GeometryTypes::cube(4), maxOrder);
     check<Dune::Float128,4>(Dune::GeometryTypes::cube(4), std::min(maxOrder, 31u),
